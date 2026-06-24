@@ -16,7 +16,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function formatMessageText(text) {
     const escaped = escapeHtml(text);
-    const withBold = escaped.replace(/\*\*(.+?)\*/g, '<strong>$1</strong>');
+    const withBold = escaped.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
     const paragraphs = withBold
       .split(/\n{2,}/)
       .map((line) => line.trim())
@@ -42,7 +42,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function updateMessage(element, text, isError = false) {
-    element.textContent = text;
+    element.innerHTML = formatMessageText(text);
     if (isError) {
       element.classList.add('error');
     } else {
